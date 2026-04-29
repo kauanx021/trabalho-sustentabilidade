@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustentabilidade Pro - Green Space</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0; 
+            background-color: #050705; 
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), url('plantas-fundo.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: fixed; 
+            color: #e0e0e0; 
+            line-height: 1.8;
+            scroll-behavior: smooth;
+        }
+
+        nav { 
+            background: rgba(10, 15, 10, 0.95); 
+            padding: 15px 20px; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #1b5e20;
+        }
+
+        .logo { font-weight: bold; color: #81c784; letter-spacing: 1px; font-size: 1.2rem; }
+
+        .menu-icon {
+            width: 35px;
+            cursor: pointer;
+            filter: invert(1) brightness(2);
+            mix-blend-mode: screen;
+        }
+
+        .nav-links {
+            display: none; 
+            flex-direction: column;
+            position: absolute;
+            top: 65px;
+            right: 20px;
+            background: rgba(13, 20, 13, 0.98);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #81c784;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            min-width: 200px;
+        }
+
+        .nav-links.active { display: flex; }
+
+        .nav-links a { 
+            color: white; 
+            text-decoration: none; 
+            padding: 12px 0; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            font-size: 13px; 
+            border-bottom: 1px solid rgba(129, 199, 132, 0.1); 
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: #81c784; padding-left: 5px; }
+
+        .busca-container {
+            max-width: 850px; 
+            margin: -50px auto 40px; 
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .barra-pesquisa {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05); 
+            border: 1px solid #1b5e20; 
+            border-radius: 50px;
+            padding: 2px 15px; 
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .barra-pesquisa:focus-within { border-color: #81c784; box-shadow: 0 0 15px rgba(129, 199, 132, 0.3); }
+
+        .barra-pesquisa input {
+            flex: 1;
+            background: none;
+            border: none;
+            color: #81c784; 
+            padding: 8px; 
+            font-size: 14px; 
+            outline: none;
+        }
+
+        .lupa-desenho {
+            width: 14px; height: 14px; 
+            border: 2px solid #1b5e20; border-radius: 50%;
+            position: relative;
+        }
+        
+        .lupa-desenho::after {
+            content: ''; position: absolute;
+            width: 6px; height: 2px;
+            background: #1b5e20; bottom: -2px; right: -3px;
+            transform: rotate(45deg);
+        }
+
+        header { 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.9); 
+            padding: 20px; 
+        }
+
+        header h1 { font-size: 2.8rem; color: #ffffff; margin: 0; }
+        header p { font-size: 1.1rem; color: #a5d6a7; margin-top: 10px; }
+
+        .container { 
+            max-width: 850px; 
+            margin: 0 auto 60px; 
+            padding: 50px 30px;
+            background: rgba(13, 18, 13, 0.9); 
+            backdrop-filter: blur(15px); 
+            border-radius: 30px;
+            border: 1px solid rgba(129, 199, 132, 0.2);
+            box-shadow: 0 -10px 50px rgba(0,0,0,0.8);
+        }
+
+        h2 { font-size: 2rem; color: #81c784; border-left: 6px solid #81c784; padding-left: 20px; margin-top: 45px; }
+        h3 { color: #81c784; margin-top: 25px; }
+
+        .foto-container { text-align: center; margin: 40px 0; }
+        
+        .container img { 
+            width: 100%; max-width: 500px; height: auto; 
+            border-radius: 15px; display: block; margin: 0 auto; 
+            transition: 0.5s; cursor: pointer;
+        }
+
+        .container img:hover { transform: scale(1.03) translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.5); }
+
+        .box-destaque { 
+            background: rgba(129, 199, 132, 0.05); 
+            padding: 25px; border-left: 4px solid #81c784; 
+            margin: 25px 0; border-radius: 0 15px 15px 0;
+            transition: 0.3s;
+        }
+
+        .box-destaque:hover { background: rgba(129, 199, 132, 0.12); transform: translateX(5px); }
+
+        .curiosidade-card {
+            background: #1a2e1a;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px dashed #81c784;
+        }
+
+        mark {
+            background-color: #81c784;
+            color: #000;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+
+        .grafico-container {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 15px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; 
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 1px solid #1b5e20;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        
+        .video-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .video-item {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        footer { text-align: center; padding: 60px; background: #0a0d0a; border-top: 1px solid #1b5e20; }
+
+        #btnTopo {
+            position: fixed; bottom: 20px; right: 20px;
+            background: #1b5e20; color: white;
+            border: none; padding: 10px 15px;
+            border-radius: 50%; cursor: pointer;
+            display: none; z-index: 100;
+            font-weight: bold; border: 1px solid #81c784;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+    </style>
+</head>
+<body>
+
+    <button onclick="voltarAoTopo()" id="btnTopo" title="Subir">↑</button>
+
+    <nav>
+        <div class="logo">GREEN SPACE</div>
+        <img src="1000057552.jpg" class="menu-icon" onclick="toggleMenu()" alt="Menu">
+        
+        <div class="nav-links" id="navLinks">
+            <a href="#intro" onclick="toggleMenu()">Conceito</a>
+            <a href="#historia" onclick="toggleMenu()">Linha do Tempo</a>
+            <a href="#pilares" onclick="toggleMenu()">Os 3 Pilares</a>
+            <a href="#esg" onclick="toggleMenu()">ESG e Valor</a>
+            <a href="#ods" onclick="toggleMenu()">Agenda 2030</a>
+            <a href="#curiosidades" onclick="toggleMenu()">Saiba Mais</a>
+            <a href="#graficos" onclick="toggleMenu()">Impacto</a>
+            <a href="#videos-extras" onclick="toggleMenu()">Galeria</a>
+            <a href="#acoes" onclick="toggleMenu()">Como Agir</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Compostagem</h1>
+        <p>A inteligência de prosperar em harmonia com os ciclos da Terra.</p>
+        <div style="margin-top: 20px; font-size: 0.9rem; color: #81c784; animation: bounce 2s infinite;">
+            Desça para explorar o guia completo ↓
+        </div>
+    </header>
+
+    <div class="busca-container">
+        <div class="barra-pesquisa">
+            <input type="text" id="inputBusca" onkeyup="buscarTudo()" placeholder="O que você deseja aprender?">
+            <div class="lupa-desenho"></div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContent">
+        
+        <section id="intro" class="conteudo-secao">
+            <h2>O que é ser Sustentável?</h2>
+            <div class="foto-container">
+                <img src="1000057632.jpg" alt="Mãos segurando o planeta">
+            </div>
+            <p>Sustentabilidade é a busca constante pelo equilíbrio. É entender que a Terra possui limites físicos e biológicos que não podem ser ignorados em nome do lucro imediato. O conceito moderno defende que a economia deve servir às pessoas e à natureza, e não o contrário.</p>
+            <p>Conforme definido no Relatório Brundtland de 1987, o desenvolvimento sustentável garante que as gerações futuras não herdem um planeta esgotado. É, em essência, um pacto de respeito entre quem vive hoje e quem viverá amanhã.</p>
+        </section>
+
+        <section id="historia" class="conteudo-secao">
+            <h2>Marcos Históricos da Consciência Global</h2>
+            <p>O caminho para a sustentabilidade foi pavimentado por debates intensos que mudaram leis em todo o mundo:</p>
+            <div class="box-destaque">
+                <ul>
+                    <li><b>1972 (Estocolmo):</b> A primeira grande cúpula ambiental da ONU.</li>
+                    <li><b>1992 (Eco-92, Rio):</b> Onde o Brasil mostrou ao mundo a importância da biodiversidade e criou a Convenção do Clima.</li>
+                    <li><b>1997 (Quioto):</b> O primeiro passo real para obrigar indústrias a emitirem menos poluentes.</li>
+                    <li><b>2015 (Paris):</b> O compromisso de manter o planeta habitável para todos.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="pilares" class="conteudo-secao">
+            <h2>O Tripé da Sustentabilidade</h2>
+            <div class="foto-container">
+                <img src="pilares.jpg" alt="Diagrama dos Pilares">
+            </div>
+            <p>Lembre-se: se faltar um destes pilares, o sistema desmorona.</p>
+            <div class="box-destaque">
+                <h3>Social: Justiça e Dignidade</h3>
+                <p>Ninguém é sustentável sozinho. Este pilar foca na erradicação da pobreza, igualdade de gênero, educação e saúde. Uma comunidade próspera protege seu entorno.</p>
+            </div>
+            <div class="box-destaque">
+                <h3>Ambiental: Preservação e Regeneração</h3>
+                <p>Foca no uso de energias renováveis (solar, eólica), proteção de florestas e oceanos, e o fim da poluição desenfreada.</p>
+            </div>
+            <div class="box-destaque">
+                <h3>Econômico: Viabilidade Ética</h3>
+                <p>As empresas precisam ser lucrativas para sobreviverem, mas esse lucro deve vir de práticas transparentes e regenerativas.</p>
+            </div>
+        </section>
+
+        <section id="graficos" class="conteudo-secao">
+            <h2>Dados de Impacto Ambiental</h2>
+            <p>Veja a comparação de emissão de CO2 (g/km) por passageiro entre diferentes meios de transporte:</p>
+            <div class="grafico-container">
+                <canvas id="meuGrafico"></canvas>
+            </div>
+        </section>
+
+        <section id="esg" class="conteudo-secao">
+            <h2>ESG e a Governança Moderna</h2>
+            <p>ESG (Environmental, Social and Governance) é o "RG" de uma empresa sustentável. Investidores usam esses critérios para saber se uma empresa é ética (Governança), se trata bem as pessoas (Social) e se não destrói o clima (Ambiental).</p>
+        </section>
+
+        <section id="ods" class="conteudo-secao">
+            <h2>Agenda 2030: O Plano de Resgate</h2>
+            <p>A ONU definiu 17 Objetivos de Desenvolvimento Sustentável. Eles vão desde "Fome Zero" até "Paz e Justiça". É o maior esforço coletivo da história humana para transformar o mundo até 2030.</p>
+        </section>
+
+        <section id="curiosidades" class="conteudo-secao">
+            <h2>Saiba Mais: Curiosidades Impactantes</h2>
+            <div class="curiosidade-card">
+                <p><b>⏱️ Tempo de Decomposição:</b> Uma garrafa plástica pode levar mais de <b>450 anos</b> para desaparecer no oceano.</p>
+            </div>
+            <div class="curiosidade-card">
+                <p><b>☀️ Energia Solar:</b> Em apenas uma hora, o sol envia para a Terra energia suficiente para abastecer o mundo inteiro por <b>um ano</b>.</p>
+            </div>
+            <div class="curiosidade-card">
+                <p><b>♻️ Reciclagem:</b> Reciclar uma única lata de alumínio economiza energia suficiente para manter uma TV ligada por <b>três horas</b>.</p>
+            </div>
+        </section>
+
+        <section id="videos-extras" class="conteudo-secao">
+            <h2>Galeria de Conscientização</h2>
+            <p>Assista a estes vídeos sobre a preservação das nossas florestas e oceanos:</p>
+            <div class="video-grid">
+                <div class="video-item">
+                    <div class="video-container">
+                        <iframe 
+                            src="https://www.youtube.com/embed/p7L76aBn3rU" 
+                            title="Vídeo arte sobre o desmatamento" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+                <div class="video-item">
+                    <div class="video-container">
+                        <iframe 
+                            src="https://www.youtube.com/embed/Of2pF72COq4" 
+                            title="Poluição do Mar" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="conteudo-secao">
+            <h2>Vídeo: Poluição marinha – faça parte da solução</h2>
+            <div class="video-container">
+                <iframe 
+                    src="https://www.youtube.com/embed/OEb8BLyP7HA" 
+                    title="Poluição marinha – faça parte da solução" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+        <section id="acoes" class="conteudo-secao">
+            <h2>Ações Práticas: Comece Agora</h2>
+            <div class="foto-container">
+                <img src="1000057630.jpg" alt="Símbolo de reciclagem">
+            </div>
+            <ul>
+                <li><b>Consumo Consciente:</b> Prefira produtos com menos embalagens.</li>
+                <li><b>Economia Circular:</b> Doe, conserte ou recicle antes de jogar fora.</li>
+                <li><b>Eficiência:</b> Use lâmpadas LED e aproveite ao máximo a luz natural.</li>
+                <li><b>Conscientização:</b> Compartilhe o que você aprendeu aqui com amigos e família.</li>
+            </ul>
+        </section>
+<section class="conteudo-secao">
+    <h2>Conclusão</h2>
+    <p>A sustentabilidade é essencial para o futuro do planeta. Pequenas atitudes no dia a dia podem gerar grandes mudanças para as próximas gerações.</p>
+</section>
+    </div>
+
+    <footer>
+        <p><b>Green Space Sustentabilidade</b></p>
+        <p>Projeto desenvolvido por: <b>Kauan</b></p>
+        <p>Trabalho da turma 9D @2026</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            var links = document.getElementById("navLinks");
+            links.classList.toggle("active");
+        }
+
+        function buscarTudo() {
+            filtrarSite();
+            setTimeout(destacarPalavras, 50);
+        }
+
+        function filtrarSite() {
+            var valorBusca = document.getElementById('inputBusca').value.toLowerCase();
+            var secoesConteudo = document.getElementsByClassName('conteudo-secao');
+            for (var i = 0; i < secoesConteudo.length; i++) {
+                var textoInterno = secoesConteudo[i].textContent.toLowerCase();
+                secoesConteudo[i].style.display = textoInterno.indexOf(valorBusca) > -1 ? "block" : "none";
+            }
+        }
+
+        function limparDestaques() {
+            const marks = document.querySelectorAll("mark");
+            marks.forEach(mark => {
+                const parent = mark.parentNode;
+                parent.replaceChild(document.createTextNode(mark.textContent), mark);
+                parent.normalize();
+            });
+        }
+
+        function destacarPalavras() {
+            const input = document.getElementById('inputBusca').value;
+            const container = document.getElementById('mainContent');
+            
+            limparDestaques();
+            if (input.length < 2) return;
+
+            const regex = new RegExp(`(${input})`, 'gi');
+            const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
+            let node;
+            const nodes = [];
+            while (node = walker.nextNode()) nodes.push(node);
+
+            nodes.forEach(textNode => {
+                if (textNode.parentNode.nodeName !== 'SCRIPT' && 
+                    textNode.parentNode.nodeName !== 'STYLE' && 
+                    textNode.parentNode.nodeName !== 'CANVAS' &&
+                    textNode.parentNode.nodeName !== 'MARK') {
+                    
+                    const matches = textNode.nodeValue.match(regex);
+                    if (matches) {
+                        const span = document.createElement('span');
+                        span.innerHTML = textNode.nodeValue.replace(regex, '<mark>$1</mark>');
+                        textNode.parentNode.replaceChild(span, textNode);
+                    }
+                }
+            });
+        }
+
+        window.onscroll = function() {
+            var btn = document.getElementById("btnTopo");
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+
+        function voltarAoTopo() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        const ctx = document.getElementById('meuGrafico').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Carro (Gasolina)', 'Ônibus', 'Trem', 'Bicicleta'],
+                datasets: [{
+                    label: 'Emissão de CO2 (g/km)',
+                    data: [180, 70, 30, 0],
+                    backgroundColor: ['#e57373', '#81c784', '#64b5f6', '#fff176'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { labels: { color: '#e0e0e0' } }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#e0e0e0' } },
+                    x: { ticks: { color: '#e0e0e0' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
